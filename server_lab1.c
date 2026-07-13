@@ -1,6 +1,7 @@
 #include <stdio.h>
 #include <netinet/in.h>
 #include <sys/socket.h>
+#include <arpa/inet.h>
 #include <string.h>
 #include <unistd.h>
 #include <stdlib.h>
@@ -8,9 +9,9 @@
 int main()
 {
 
-    // 1. Create a server_socket of type local 
+    // 1. Create a server_socket  
     int server_socket;
-    server_socket = socket(AF_LOCAL, SOCK_STREAM, 0);
+    server_socket = socket(AF_INET, SOCK_STREAM, 0);
     if(server_socket < 0) {
         perror("server_socket Creation Failed");
         exit(EXIT_FAILURE);
@@ -18,8 +19,9 @@ int main()
 
     // 2. Define server_socket Address with Network family, type and port
     struct sockaddr_in address;
-    address.sin_family = AF_LOCAL;
-    address.sin_addr.s_addr = INADDR_ANY;
+    address.sin_family = AF_INET;
+    int hex = 0x7F000001;
+    address.sin_addr.s_addr = htonl(hex);
     address.sin_port = htons(PORT);
 
     // Set reuseaddr to prevent the socket from staying in TIME_WAIT

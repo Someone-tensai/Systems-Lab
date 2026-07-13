@@ -9,7 +9,7 @@ int main()
 {
     // Create Client Socket
     int client_socket; 
-    client_socket = socket(AF_LOCAL, SOCK_STREAM, 0);
+    client_socket = socket(AF_INET, SOCK_STREAM, 0);
 
     if(client_socket < 0){
         perror("Socket Creation Error");
@@ -19,7 +19,8 @@ int main()
 
     // Define Server's Port
     struct sockaddr_in server_addr;
-    server_addr.sin_family = AF_LOCAL;
+    server_addr.sin_family = AF_INET;
+    inet_pton(AF_INET, "127.0.0.1", &server_addr.sin_addr);
     server_addr.sin_port = htons(PORT);
 
     // Connect with the Server
@@ -40,3 +41,10 @@ int main()
     close(client_socket);
     return 0;
 }
+
+/*
+    1. IP in dotted form both sides
+    2. IP in binary form
+    3. One Machine to Another Machine
+    4. Socket Pair?
+*/
